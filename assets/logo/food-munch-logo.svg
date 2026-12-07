@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="240" height="56" role="img" aria-label="Food Munch Logo">
+  <defs>
+    <linearGradient id="fmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B2B" />
+      <stop offset="55%" stop-color="#FF5A1F" />
+      <stop offset="100%" stop-color="#D9381E" />
+    </linearGradient>
+    <linearGradient id="fmLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#15803D" />
+    </linearGradient>
+  </defs>
+
+  <!-- Brand Emblem -->
+  <g transform="translate(4, 4)">
+    <rect x="0" y="0" width="48" height="48" rx="14" fill="url(#fmGrad)" />
+    <!-- Steam wisps -->
+    <path d="M17 15 C16 12, 19 10, 18 7" fill="none" stroke="#FFF8F0" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+    <path d="M24 14 C23 11, 26 9, 25 6" fill="none" stroke="#FFF8F0" stroke-width="2" stroke-linecap="round" />
+    <path d="M31 15 C30 12, 33 10, 32 7" fill="none" stroke="#FFF8F0" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+    <!-- Cloche / Bowl -->
+    <path d="M11 29 C11 21, 17 17, 24 17 C31 17, 37 21, 37 29 Z" fill="#FFF8F0" />
+    <!-- Fresh leaf garnish on top -->
+    <path d="M24 17 C27 13, 33 13, 34 17 C30 19, 26 19, 24 17 Z" fill="url(#fmLeaf)" />
+    <!-- Serving Platter Base -->
+    <rect x="9" y="31" width="30" height="3.5" rx="1.75" fill="#FFF8F0" />
+    <!-- Smile / Bowl curve -->
+    <path d="M15 37 Q24 42 33 37" fill="none" stroke="#FFE4CC" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="62" y="31" font-family="'Poppins', 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="800" fill="#1F2937" letter-spacing="-0.5">
+    Food<tspan fill="url(#fmGrad)">Munch</tspan>
+  </text>
+  <text x="63" y="45" font-family="'Poppins', 'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#6B7280" letter-spacing="1.6">
+    FRESH • FAST • FLAVORFUL
+  </text>
+</svg>

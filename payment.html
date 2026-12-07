@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delivery &amp; Checkout Demo | Food Munch</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div id="fmPageLoader" class="fm-page-loader" aria-hidden="true">
+        <div class="fm-spinner"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light fm-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+                <img src="assets/logo/food-munch-logo.svg" alt="Food Munch Logo" class="food-munch-logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#fmMainNav" aria-controls="fmMainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="fmMainNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="why.html">Why Choose Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="table.html">Book Table</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="payment.html">Checkout</a></li>
+                    <li class="nav-item"><a class="nav-link" href="follow.html">Follow Us</a></li>
+                </ul>
+                <div class="fm-nav-actions">
+                    <button type="button" class="fm-icon-btn js-open-wishlist" aria-label="View Saved Favourites">
+                        <i class="far fa-heart"></i>
+                        <span class="d-none d-xl-inline">Saved</span>
+                        <span class="fm-badge-count js-wishlist-count">0</span>
+                    </button>
+                    <button type="button" class="fm-icon-btn fm-cart-btn js-open-cart" aria-label="Open Shopping Cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Cart</span>
+                        <span class="fm-badge-count js-cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="fm-page-header">
+        <div class="container">
+            <div class="fm-breadcrumb">
+                <a href="home.html">Home</a> <i class="fas fa-chevron-right small"></i> <span>Delivery &amp; Checkout</span>
+            </div>
+            <h1>Checkout &amp; Payment Demo</h1>
+            <p>Review your selected dishes, enter delivery details, and test our interactive demo checkout flow.</p>
+        </div>
+    </header>
+
+    <section class="fm-section fm-section-cream">
+        <div class="container">
+            <!-- Academic Demo Notice -->
+            <div class="alert alert-warning border-0 shadow-sm d-flex align-items-center mb-4" style="border-radius:14px;">
+                <i class="fas fa-info-circle fa-lg mr-3 text-warning"></i>
+                <div class="small">
+                    <strong>Frontend Demonstration Mode:</strong> This checkout simulates order placement locally in your browser. No real payments, UPI transactions, or card credentials are collected or processed.
+                </div>
+            </div>
+
+            <div id="checkoutMainArea" class="row">
+                <!-- Left Column: Delivery Form & Payment Option -->
+                <div class="col-lg-7 mb-4">
+                    <div class="fm-checkout-card">
+                        <h4 class="mb-3"><i class="fas fa-map-marker-alt text-warning mr-2"></i>1. Delivery Details</h4>
+                        <form id="checkoutForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="custName" class="small font-weight-bold">Full Name *</label>
+                                    <input type="text" id="custName" class="form-control" placeholder="e.g., Aarav Sharma" required />
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="custPhone" class="small font-weight-bold">Mobile Number (10 digits) *</label>
+                                    <input type="tel" id="custPhone" class="form-control" placeholder="e.g., 9876543210" maxlength="10" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="custAddress" class="small font-weight-bold">Complete Street Address / Flat No. *</label>
+                                <textarea id="custAddress" class="form-control" rows="2" placeholder="House/Flat No., Street, Landmark" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="custCity" class="small font-weight-bold">City *</label>
+                                    <input type="text" id="custCity" class="form-control" placeholder="e.g., New Delhi" required />
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="custPincode" class="small font-weight-bold">Pincode (6 digits) *</label>
+                                    <input type="text" id="custPincode" class="form-control" placeholder="e.g., 110049" maxlength="6" required />
+                                </div>
+                            </div>
+
+                            <hr class="my-4" />
+                            <h4 class="mb-3"><i class="fas fa-wallet text-warning mr-2"></i>2. Payment Method (Demo)</h4>
+                            <input type="hidden" id="selectedPaymentMethod" value="Cash on Delivery (Demo)" />
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="fm-payment-option selected" data-method="Cash on Delivery (Demo)">
+                                        <input type="radio" name="payMethod" checked class="mt-1" aria-label="Cash on Delivery Demo" />
+                                        <div>
+                                            <strong class="d-block small">Cash on Delivery (Demo)</strong>
+                                            <small class="text-muted">Pay cash or scan at doorstep upon simulated delivery.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="fm-payment-option" data-method="UPI (Demo)">
+                                        <input type="radio" name="payMethod" class="mt-1" aria-label="UPI Demo" />
+                                        <div>
+                                            <strong class="d-block small">UPI Instant Pay (Demo)</strong>
+                                            <small class="text-muted">Simulated UPI confirmation (GPay / PhonePe / Paytm).</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="upiDemoNote" class="alert alert-light border small mb-3" style="display: none;">
+                                <i class="fas fa-qrcode mr-2 text-success"></i>
+                                <strong>Demo UPI Mode Selected:</strong> No real UPI ID or PIN is required. Clicking "Place Demo Order" simulates instant payment approval.
+                            </div>
+
+                            <button type="submit" id="placeOrderBtn" class="fm-btn-primary btn-block py-3 mt-2">
+                                <i class="fas fa-check-circle"></i> Place Demo Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Cart Summary & Promo -->
+                <div class="col-lg-5 mb-4">
+                    <div class="fm-checkout-card mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="mb-0">Order Summary</h4>
+                            <a href="explore.html" class="small font-weight-bold" style="color: var(--fm-primary);">+ Add More Items</a>
+                        </div>
+                        <div id="checkoutCartItems" class="mb-3"></div>
+
+                        <div class="input-group mb-2">
+                            <input type="text" id="promoCodeInput" class="form-control" placeholder="Promo code (FOODMUNCH50 / WELCOME10)" />
+                            <div class="input-group-append">
+                                <button type="button" id="applyPromoBtn" class="btn btn-dark font-weight-bold">Apply</button>
+                            </div>
+                        </div>
+                        <div id="promoStatusMsg" class="small mb-3"></div>
+
+                        <div id="checkoutPriceBreakdown" class="pt-2 border-top"></div>
+                    </div>
+
+                    <div class="fm-checkout-card">
+                        <div class="row align-items-center">
+                            <div class="col-4">
+                                <img src="assets/images/delivery-food.jpg" alt="Hot Express Food Delivery Packaging" width="600" height="600" loading="lazy" decoding="async" class="img-fluid rounded fm-delivery-thumb" onerror="this.onerror=null;this.src='assets/images/food-fallback.svg'" />
+                            </div>
+                            <div class="col-8">
+                                <h6 class="font-weight-bold mb-1">Gift Voucher Surprise!</h6>
+                                <p class="text-muted small mb-2">Valued Food Munch diners unlock surprise discount vouchers.</p>
+                                <button type="button" class="fm-btn-outline btn-sm" data-toggle="modal" data-target="#giftVoucherModal">Redeem Gift</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Confirmation Display -->
+            <div id="orderConfirmationArea" style="display: none;"></div>
+        </div>
+    </section>
+
+    <!-- Gift Voucher Modal (preserved & enhanced from original payment.html) -->
+    <div class="modal fade" id="giftVoucherModal" tabindex="-1" aria-labelledby="giftVoucherTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header">
+                    <h5 class="modal-title font-weight-bold" id="giftVoucherTitle">Food Munch Gift Voucher</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="fm-offer-card fm-offer-orange mb-3">
+                        <h3 class="text-white mb-1">&#8377;50 INSTANT GIFT</h3>
+                        <p class="small mb-3">Use promo code below on orders &#8377;299+ during checkout.</p>
+                        <button type="button" class="fm-coupon-code border-0 js-copy-coupon" data-code="FOODMUNCH50">
+                            FOODMUNCH50 <i class="far fa-copy ml-1"></i>
+                        </button>
+                    </div>
+                    <p class="small text-muted mb-0">Thank you for dining with Food Munch!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="fm-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="assets/logo/food-munch-logo-light.svg" alt="Food Munch Logo" class="food-munch-logo mb-3" />
+                    <p class="small">Freshly crafted Indian &amp; Asian cuisine delivered warm to your doorstep.</p>
+                </div>
+                <div class="col-6 col-lg-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="home.html" class="fm-footer-link">Home</a>
+                    <a href="explore.html" class="fm-footer-link">Explore Menu</a>
+                    <a href="why.html" class="fm-footer-link">Why Choose Us</a>
+                    <a href="table.html" class="fm-footer-link">Table Booking</a>
+                </div>
+                <div class="col-6 col-lg-3 mb-4">
+                    <h5>Categories</h5>
+                    <a href="Biryani.html" class="fm-footer-link">Biryani &amp; Rice</a>
+                    <a href="vegstarters.html" class="fm-footer-link">Veg Starters</a>
+                    <a href="nonvegstarters.html" class="fm-footer-link">Non-Veg Starters</a>
+                    <a href="dessert.html" class="fm-footer-link">Desserts</a>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact</h5>
+                    <p class="small mb-1">orderfood@foodmunch.com</p>
+                    <p class="small mb-0">123 Ayur Vigyan Nagar, New Delhi, India</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 small text-center">&copy; 2026 Food Munch.</div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

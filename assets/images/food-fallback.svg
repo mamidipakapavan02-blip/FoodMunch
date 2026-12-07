@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5EB" />
+      <stop offset="100%" stop-color="#FFE6D1" />
+    </linearGradient>
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B2B" />
+      <stop offset="100%" stop-color="#D9381E" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" fill="url(#bgGrad)" />
+  <circle cx="200" cy="130" r="78" fill="#FFFFFF" stroke="#FFD2B3" stroke-width="4" />
+  <circle cx="200" cy="130" r="60" fill="#FFF9F3" stroke="#FF8C42" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M162 142 C162 115, 179 102, 200 102 C221 102, 238 115, 238 142 Z" fill="url(#plateGrad)" />
+  <rect x="154" y="146" width="92" height="8" rx="4" fill="#1F2937" />
+  <path d="M200 102 C207 90, 222 90, 225 101 C216 106, 206 106, 200 102 Z" fill="#22C55E" />
+  <text x="200" y="236" text-anchor="middle" font-family="'Poppins', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#9A3412">
+    Food Munch Kitchen
+  </text>
+</svg>
