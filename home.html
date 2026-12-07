@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Munch | Delicious Food, Delivered to Your Doorstep</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- Page Loader -->
+    <div id="fmPageLoader" class="fm-page-loader" aria-hidden="true">
+        <div class="fm-spinner mb-2"></div>
+        <small class="text-muted font-weight-bold">Preparing fresh flavours...</small>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light fm-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+                <img src="assets/logo/food-munch-logo.svg" alt="Food Munch Logo" class="food-munch-logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#fmMainNav" aria-controls="fmMainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="fmMainNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="why.html">Why Choose Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="table.html">Book Table</a></li>
+                    <li class="nav-item"><a class="nav-link" href="payment.html">Checkout</a></li>
+                    <li class="nav-item"><a class="nav-link" href="follow.html">Follow Us</a></li>
+                </ul>
+                <div class="fm-nav-actions">
+                    <button type="button" class="fm-icon-btn js-open-wishlist" aria-label="View Saved Favourites">
+                        <i class="far fa-heart"></i>
+                        <span class="d-none d-xl-inline">Saved</span>
+                        <span class="fm-badge-count js-wishlist-count">0</span>
+                    </button>
+                    <button type="button" class="fm-icon-btn fm-cart-btn js-open-cart" aria-label="Open Shopping Cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Cart</span>
+                        <span class="fm-badge-count js-cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="fm-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="fm-hero-pill">
+                        <i class="fas fa-bolt"></i>
+                        <span>30-Min Express Delivery &bull; Freshly Prepared</span>
+                    </div>
+                    <h1 class="fm-hero-title">
+                        Delicious Food, <span>Delivered to Your Doorstep.</span>
+                    </h1>
+                    <p class="fm-hero-subtitle">
+                        Craving royal Hyderabadi Biryani, sizzling starters, wok-tossed noodles, or decadent Belgian desserts? Order chef-crafted meals hot from our kitchen to your table.
+                    </p>
+
+                    <!-- Food Search Bar -->
+                    <form id="heroSearchForm" class="fm-hero-search-box" role="search">
+                        <i class="fas fa-search text-muted ml-2"></i>
+                        <input type="search" id="heroSearchInput" placeholder="Search dishes (e.g., Biryani, Paneer Tikka, Pad Thai, Brownie)..." aria-label="Search food items" />
+                        <button type="submit" class="fm-btn-primary">Search Food</button>
+                    </form>
+
+                    <div class="d-flex flex-wrap align-items-center" style="gap: 0.85rem;">
+                        <a href="explore.html" class="fm-btn-primary">
+                            <i class="fas fa-utensils"></i> Explore Menu
+                        </a>
+                        <a href="#bestsellers" class="fm-btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.65);">
+                            <i class="fas fa-shopping-bag"></i> Order Now
+                        </a>
+                        <a href="table.html" class="btn btn-link text-white font-weight-bold">
+                            <i class="far fa-calendar-check mr-1"></i> Book a Table
+                        </a>
+                    </div>
+
+                    <div class="fm-hero-stats">
+                        <div class="fm-hero-stat">
+                            <strong>80+</strong>
+                            <span>Signature Dishes</span>
+                        </div>
+                        <div class="fm-hero-stat">
+                            <strong>4.8 &#9733;</strong>
+                            <span>Average Diner Rating</span>
+                        </div>
+                        <div class="fm-hero-stat">
+                            <strong>FREE</strong>
+                            <span>Delivery above &#8377;499</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dynamic Search Results (visible when searching on homepage) -->
+    <section id="homeSearchResultsSection" class="fm-section fm-section-cream" style="display: none;">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div>
+                    <span class="fm-section-eyebrow">Search Results</span>
+                    <h2 class="fm-section-title mb-0">Matches for <span id="homeSearchQueryLabel"></span></h2>
+                </div>
+                <button type="button" id="clearHeroSearchBtn" class="fm-btn-outline btn-sm">Clear Search</button>
+            </div>
+            <div class="row" id="homeSearchResultsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Popular Food Categories -->
+    <section class="fm-section fm-section-white fm-reveal" id="categories">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+                <div>
+                    <span class="fm-section-eyebrow">Curated Categories</span>
+                    <h2 class="fm-section-title">Popular Food Categories</h2>
+                    <p class="fm-section-subtitle mb-0">Browse 8 handcrafted culinary categories prepared fresh with authentic ingredients.</p>
+                </div>
+                <a href="explore.html" class="fm-category-link mt-2 mt-md-0">Explore All Categories <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="row" id="homeCategoriesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Bestselling Dishes -->
+    <section class="fm-section fm-section-cream fm-reveal" id="bestsellers">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+                <div>
+                    <span class="fm-section-eyebrow">Customer Favourites</span>
+                    <h2 class="fm-section-title">Bestselling Dishes</h2>
+                    <p class="fm-section-subtitle mb-0">Our highest-rated, most-ordered dishes loved by foodies across the city.</p>
+                </div>
+                <a href="explore.html" class="fm-category-link mt-2 mt-md-0">View Full Menu <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="row" id="homeBestsellersGrid"></div>
+        </div>
+    </section>
+
+    <!-- Today's Special Offers & Special Dishes -->
+    <section class="fm-section fm-section-white fm-reveal" id="offers">
+        <div class="container">
+            <div class="mb-4">
+                <span class="fm-section-eyebrow">Limited Time Deals</span>
+                <h2 class="fm-section-title">Today's Special Offers</h2>
+                <p class="fm-section-subtitle">Tap any promo code below to copy it and apply at checkout.</p>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-md-4 mb-3">
+                    <div class="fm-offer-card fm-offer-orange">
+                        <span class="badge badge-light text-dark mb-2">FLAT DISCOUNT</span>
+                        <h4 class="text-white mb-2">Flat &#8377;50 OFF</h4>
+                        <p class="small mb-3" style="opacity: 0.92;">Valid on all orders above &#8377;299 across Biryani, Starters, and Seafood.</p>
+                        <button type="button" class="fm-coupon-code border-0 js-copy-coupon" data-code="FOODMUNCH50">
+                            CODE: FOODMUNCH50 <i class="far fa-copy ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="fm-offer-card fm-offer-charcoal">
+                        <span class="badge badge-warning text-dark mb-2">FIRST ORDER</span>
+                        <h4 class="text-white mb-2">10% Extra Savings</h4>
+                        <p class="small mb-3" style="opacity: 0.9;">Enjoy 10% instant discount on orders above &#8377;199 with our welcome deal.</p>
+                        <button type="button" class="fm-coupon-code border-0 js-copy-coupon" data-code="WELCOME10">
+                            CODE: WELCOME10 <i class="far fa-copy ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="fm-offer-card fm-offer-green">
+                        <span class="badge badge-light text-dark mb-2">EXPRESS PERK</span>
+                        <h4 class="text-white mb-2">Free Doorstep Delivery</h4>
+                        <p class="small mb-3" style="opacity: 0.92;">Zero delivery fee automatically applied on every cart worth &#8377;499 or more.</p>
+                        <a href="explore.html" class="btn btn-sm btn-light font-weight-bold text-success">Order Now &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+                <div>
+                    <span class="fm-section-eyebrow">Chef's Spotlight</span>
+                    <h3 class="fm-section-title mb-0">Today's Special Dishes</h3>
+                </div>
+            </div>
+            <div class="row" id="homeSpecialsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed Dishes (auto-shows once user inspects dishes) -->
+    <section class="fm-section fm-section-cream" id="recentlyViewedSection" style="display: none;">
+        <div class="container">
+            <div class="mb-4">
+                <span class="fm-section-eyebrow">Quick Pick</span>
+                <h2 class="fm-section-title mb-0">Recently Viewed Dishes</h2>
+            </div>
+            <div class="row" id="recentlyViewedGrid"></div>
+        </div>
+    </section>
+
+    <!-- Why Choose Food Munch -->
+    <section class="fm-section fm-section-cream fm-reveal" id="whyChooseSection">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fm-section-eyebrow">Our Promise</span>
+                <h2 class="fm-section-title">Why Choose Food Munch?</h2>
+                <p class="fm-section-subtitle mx-auto">We combine authentic heritage recipes with hygienic kitchens and lightning-fast delivery.</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="fm-feature-card">
+                        <div class="fm-feature-icon"><i class="fas fa-concierge-bell"></i></div>
+                        <h4>Fine Dining Quality</h4>
+                        <p class="text-muted mb-0">Every dish is prepared fresh to order and spill-proof packed so restaurant aroma reaches your home intact.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fm-feature-card">
+                        <div class="fm-feature-icon" style="background: var(--fm-green-soft); color: var(--fm-green);"><i class="fas fa-leaf"></i></div>
+                        <h4>Farm-Fresh Ingredients</h4>
+                        <p class="text-muted mb-0">We source crisp seasonal vegetables, pure spices, and fresh seafood daily with zero artificial preservatives.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fm-feature-card">
+                        <div class="fm-feature-icon"><i class="fas fa-tags"></i></div>
+                        <h4>Unbeatable Value &amp; Offers</h4>
+                        <p class="text-muted mb-0">Generous portions, transparent pricing in &#8377;, free delivery above &#8377;499, and instant promo savings.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-2">
+                <a href="why.html" class="fm-btn-outline">Learn More About Our Kitchen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="fm-section fm-section-white fm-reveal">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fm-section-eyebrow">Happy Diners</span>
+                <h2 class="fm-section-title">What Our Customers Say</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="fm-testimonial-card">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-4">"The Gongura Chicken Biryani and Chicken 65 arrived piping hot in 25 minutes. Hands down the most flavorful biryani in town!"</p>
+                        <div class="d-flex align-items-center">
+                            <div class="fm-avatar mr-3">AR</div>
+                            <div>
+                                <strong class="d-block small">Ananya Reddy</strong>
+                                <small class="text-muted">Hyderabad &bull; Verified Order</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fm-testimonial-card">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-4">"Love the veg filter! Ordering Paneer Tikka Salad and Vegetable Manchow Soup for office lunch has never been easier."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="fm-avatar mr-3">RK</div>
+                            <div>
+                                <strong class="d-block small">Rohan Kapoor</strong>
+                                <small class="text-muted">New Delhi &bull; Regular Diner</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fm-testimonial-card">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="mb-4">"Booked a family dinner via Table Booking and ordered Belgium Chocolate Waffle Sundaes afterward. Super smooth experience!"</p>
+                        <div class="d-flex align-items-center">
+                            <div class="fm-avatar mr-3">PS</div>
+                            <div>
+                                <strong class="d-block small">Priya Sharma</strong>
+                                <small class="text-muted">Bengaluru &bull; Verified Diner</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="fm-section pt-0 fm-reveal">
+        <div class="container">
+            <div class="fm-newsletter-box">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-3 mb-lg-0">
+                        <span class="badge badge-warning text-dark mb-2">FOODIE CLUB</span>
+                        <h3 class="text-white mb-2">Get Weekly Chef Specials &amp; Promo Codes</h3>
+                        <p class="mb-0 text-light" style="opacity: 0.85;">Subscribe for instant updates on new seasonal dishes and exclusive weekend discounts.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <form id="newsletterForm" class="d-flex flex-column flex-sm-row" style="gap: 0.65rem;">
+                            <input type="email" id="newsletterEmail" class="form-control form-control-lg border-0" placeholder="Enter your email address" required />
+                            <button type="submit" class="fm-btn-primary px-4">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="fm-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="assets/logo/food-munch-logo-light.svg" alt="Food Munch Logo" class="food-munch-logo mb-3" />
+                    <p class="small">Freshly crafted Indian &amp; Asian cuisine delivered warm to your doorstep or served at our dining tables.</p>
+                    <div class="fm-footer-social mt-3">
+                        <a href="follow.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="follow.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="follow.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="follow.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="home.html" class="fm-footer-link">Home</a>
+                    <a href="explore.html" class="fm-footer-link">Explore Menu</a>
+                    <a href="why.html" class="fm-footer-link">Why Choose Us</a>
+                    <a href="table.html" class="fm-footer-link">Table Booking</a>
+                    <a href="payment.html" class="fm-footer-link">Checkout</a>
+                </div>
+                <div class="col-6 col-lg-3 mb-4">
+                    <h5>Menu Categories</h5>
+                    <a href="Biryani.html" class="fm-footer-link">Biryani &amp; Rice</a>
+                    <a href="vegstarters.html" class="fm-footer-link">Veg Starters</a>
+                    <a href="nonvegstarters.html" class="fm-footer-link">Non-Veg Starters</a>
+                    <a href="soups.html" class="fm-footer-link">Soups</a>
+                    <a href="fish.html" class="fm-footer-link">Fish &amp; Seafood</a>
+                    <a href="noodle.html" class="fm-footer-link">Noodles</a>
+                    <a href="salad.html" class="fm-footer-link">Salads</a>
+                    <a href="dessert.html" class="fm-footer-link">Desserts</a>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact Kitchen</h5>
+                    <p class="small mb-2"><i class="fas fa-envelope mr-2 text-warning"></i>orderfood@foodmunch.com</p>
+                    <p class="small mb-2"><i class="fas fa-phone-alt mr-2 text-warning"></i>+91 98765 43210</p>
+                    <p class="small mb-0"><i class="fas fa-map-marker-alt mr-2 text-warning"></i>123 Ayur Vigyan Nagar, New Delhi, India</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 d-flex flex-wrap justify-content-between small">
+                <span>&copy; 2026 Food Munch. Crafted for Frontend College Demonstration.</span>
+                <span>Prices shown in Indian Rupees (&#8377;).</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

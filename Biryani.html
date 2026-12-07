@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biryani &amp; Main Course Menu | Food Munch</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div id="fmPageLoader" class="fm-page-loader" aria-hidden="true"><div class="fm-spinner"></div></div>
+
+    <nav class="navbar navbar-expand-lg navbar-light fm-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html"><img src="assets/logo/food-munch-logo.svg" alt="Food Munch Logo" class="food-munch-logo" /></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#fmMainNav" aria-controls="fmMainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="fmMainNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="explore.html">Explore Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="why.html">Why Choose Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="table.html">Book Table</a></li>
+                    <li class="nav-item"><a class="nav-link" href="payment.html">Checkout</a></li>
+                    <li class="nav-item"><a class="nav-link" href="follow.html">Follow Us</a></li>
+                </ul>
+                <div class="fm-nav-actions">
+                    <button type="button" class="fm-icon-btn js-open-wishlist" aria-label="View Saved Favourites"><i class="far fa-heart"></i><span class="d-none d-xl-inline">Saved</span><span class="fm-badge-count js-wishlist-count">0</span></button>
+                    <button type="button" class="fm-icon-btn fm-cart-btn js-open-cart" aria-label="Open Shopping Cart"><i class="fas fa-shopping-bag"></i><span>Cart</span><span class="fm-badge-count js-cart-count">0</span></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="fm-page-header">
+        <div class="container">
+            <div class="fm-breadcrumb">
+                <a href="home.html">Home</a> <i class="fas fa-chevron-right small"></i>
+                <a href="explore.html">Explore Menu</a> <i class="fas fa-chevron-right small"></i>
+                <span>Biryani</span>
+            </div>
+            <h1>Biryani &amp; Royal Main Course</h1>
+            <p>Slow-cooked saffron basmati biryanis sealed in traditional handis with mirchi ka salan and raita.</p>
+        </div>
+    </header>
+
+    <section class="fm-section fm-section-cream" id="sectionMainCourseMenu">
+        <div class="container">
+            <div class="d-flex flex-wrap mb-4" style="gap: 0.5rem;">
+                <a href="Biryani.html" class="fm-filter-btn active">Biryani</a>
+                <a href="vegstarters.html" class="fm-filter-btn">Veg Starters</a>
+                <a href="nonvegstarters.html" class="fm-filter-btn">Non-Veg Starters</a>
+                <a href="soups.html" class="fm-filter-btn">Soups</a>
+                <a href="fish.html" class="fm-filter-btn">Fish &amp; Seafood</a>
+                <a href="noodle.html" class="fm-filter-btn">Noodles</a>
+                <a href="salad.html" class="fm-filter-btn">Salads</a>
+                <a href="dessert.html" class="fm-filter-btn">Desserts</a>
+            </div>
+
+            <div class="fm-filter-bar">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 mb-3 mb-lg-0">
+                        <div class="input-group">
+                            <div class="input-group-prepend"><span class="input-group-text bg-white border-right-0"><i class="fas fa-search text-muted"></i></span></div>
+                            <input type="search" id="menuSearchInput" class="form-control border-left-0" placeholder="Search biryani dishes..." />
+                        </div>
+                    </div>
+                    <div class="col-lg-5 mb-3 mb-lg-0">
+                        <div class="fm-filter-pills">
+                            <button type="button" class="fm-filter-btn active js-menu-filter" data-filter="all">All</button>
+                            <button type="button" class="fm-filter-btn js-menu-filter" data-filter="veg">Veg Only</button>
+                            <button type="button" class="fm-filter-btn js-menu-filter" data-filter="nonveg">Non-Veg</button>
+                            <button type="button" class="fm-filter-btn js-menu-filter" data-filter="popular">Popular</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <select id="menuSortSelect" class="form-control">
+                            <option value="recommended">Sort: Recommended</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <p id="menuCountLabel" class="small text-muted font-weight-bold mb-3"></p>
+            <div class="row" id="menuItemsGrid" data-category="Biryani"></div>
+        </div>
+    </section>
+
+    <section class="fm-section fm-section-white" id="recentlyViewedSection" style="display: none;">
+        <div class="container">
+            <h3 class="mb-4">Recently Viewed Dishes</h3>
+            <div class="row" id="recentlyViewedGrid"></div>
+        </div>
+    </section>
+
+    <footer class="fm-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4"><img src="assets/logo/food-munch-logo-light.svg" alt="Food Munch Logo" class="food-munch-logo mb-3" /><p class="small">Freshly crafted Indian &amp; Asian cuisine delivered warm to your doorstep.</p></div>
+                <div class="col-6 col-lg-2 mb-4"><h5>Quick Links</h5><a href="home.html" class="fm-footer-link">Home</a><a href="explore.html" class="fm-footer-link">Explore Menu</a><a href="table.html" class="fm-footer-link">Book Table</a><a href="payment.html" class="fm-footer-link">Checkout</a></div>
+                <div class="col-6 col-lg-3 mb-4"><h5>Categories</h5><a href="Biryani.html" class="fm-footer-link">Biryani</a><a href="vegstarters.html" class="fm-footer-link">Veg Starters</a><a href="nonvegstarters.html" class="fm-footer-link">Non-Veg Starters</a><a href="dessert.html" class="fm-footer-link">Desserts</a></div>
+                <div class="col-lg-3 mb-4"><h5>Contact</h5><p class="small mb-1">orderfood@foodmunch.com</p><p class="small mb-0">123 Ayur Vigyan Nagar, New Delhi</p></div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 small text-center">&copy; 2026 Food Munch.</div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
